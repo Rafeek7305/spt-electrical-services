@@ -1,7 +1,6 @@
-import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import logoImg from '../../assets/logo/logo.png';
-import { IconZap, IconPhone, IconWhatsApp, IconMapPin, IconArrowUpRight, IconClock, IconShieldCheck } from '../common/Icons';
+import { IconZap, IconWhatsApp, IconShieldCheck, IconArrowUpRight } from '../common/Icons';
 import './Footer.css';
 
 export const Footer = ({ onOpenContactModal }) => {
@@ -12,9 +11,10 @@ export const Footer = ({ onOpenContactModal }) => {
   const handleNavClick = (e, href, id = '') => {
     e.preventDefault();
     const targetId = id || href.replace('#', '');
+    const currentPath = location.pathname.replace(/\/+$/, '') || '/';
 
     if (href === '/services' || targetId === 'services') {
-      if (location.pathname !== '/services') {
+      if (currentPath !== '/services') {
         navigate('/services');
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -23,7 +23,7 @@ export const Footer = ({ onOpenContactModal }) => {
     }
 
     if (href === '/about' || targetId === 'about') {
-      if (location.pathname !== '/about') {
+      if (currentPath !== '/about') {
         navigate('/about');
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,8 +31,26 @@ export const Footer = ({ onOpenContactModal }) => {
       return;
     }
 
+    if (href === '/projects' || targetId === 'projects') {
+      if (currentPath !== '/projects') {
+        navigate('/projects');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (href === '/contact' || targetId === 'contact') {
+      if (currentPath !== '/contact') {
+        navigate('/contact');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
     if (targetId === 'home' || href === '/') {
-      if (location.pathname !== '/') {
+      if (currentPath !== '/') {
         navigate('/');
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -40,7 +58,7 @@ export const Footer = ({ onOpenContactModal }) => {
       return;
     }
 
-    if (location.pathname !== '/') {
+    if (currentPath !== '/') {
       navigate('/', { state: { scrollTo: targetId } });
     } else {
       const element = document.getElementById(targetId);

@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import logoImg from '../../assets/logo/logo.png';
 import { 
   IconMenu, 
   IconX, 
-  IconPhone, 
   IconWhatsApp, 
   IconZap, 
   IconChevronRight, 
@@ -20,11 +19,12 @@ export const Header = ({ onOpenContactModal }) => {
 
   // Active section is strictly based on current page route, NOT scroll position
   const getActiveSection = () => {
-    if (location.pathname === '/services') return 'services';
-    if (location.pathname === '/about') return 'about';
-    if (location.pathname === '/projects') return 'projects';
-    if (location.pathname === '/contact') return 'contact';
-    if (location.pathname === '/') return 'home';
+    const currentPath = location.pathname.replace(/\/+$/, '') || '/';
+    if (currentPath === '/services') return 'services';
+    if (currentPath === '/about') return 'about';
+    if (currentPath === '/projects') return 'projects';
+    if (currentPath === '/contact') return 'contact';
+    if (currentPath === '/') return 'home';
     return '';
   };
   const activeSection = getActiveSection();
