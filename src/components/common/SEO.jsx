@@ -6,7 +6,9 @@ export const SEO = ({
   canonicalUrl,
   ogType = 'website',
   ogImage = 'https://sptelectricalscliniclab.com/logo.png',
-  structuredData = null
+  ogImageAlt = 'S.P.T. Electrical Services Logo',
+  structuredData = null,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 }) => {
   useEffect(() => {
     // 1. Update Title
@@ -26,35 +28,48 @@ export const SEO = ({
       metaEl.setAttribute('content', content);
     };
 
-    // 2. Meta Description
+    // 2. Robots
+    updateOrCreateMeta('name', 'robots', robots);
+
+    // 3. Meta Description
     updateOrCreateMeta('name', 'description', description);
 
-    // 3. Open Graph Tags
+    // Normalize canonical URL to avoid trailing slash mismatch (preserves root slash)
+    const normalizedCanonical = canonicalUrl
+      ? (canonicalUrl.replace(/\/+$/, '') === 'https://sptelectricalscliniclab.com'
+          ? 'https://sptelectricalscliniclab.com/'
+          : canonicalUrl.replace(/\/+$/, ''))
+      : '';
+
+    // 4. Open Graph Tags
     updateOrCreateMeta('property', 'og:title', title);
     updateOrCreateMeta('property', 'og:description', description);
-    updateOrCreateMeta('property', 'og:url', canonicalUrl);
+    updateOrCreateMeta('property', 'og:url', normalizedCanonical || canonicalUrl);
     updateOrCreateMeta('property', 'og:type', ogType);
     updateOrCreateMeta('property', 'og:image', ogImage);
+    updateOrCreateMeta('property', 'og:image:alt', ogImageAlt);
     updateOrCreateMeta('property', 'og:site_name', 'S.P.T. Electrical Services');
+    updateOrCreateMeta('property', 'og:locale', 'en_IN');
 
-    // 4. Twitter Cards
+    // 5. Twitter Cards
     updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
     updateOrCreateMeta('name', 'twitter:title', title);
     updateOrCreateMeta('name', 'twitter:description', description);
     updateOrCreateMeta('name', 'twitter:image', ogImage);
 
-    // 5. Canonical Link
-    if (canonicalUrl) {
+    // 6. Canonical Link
+    const targetCanonical = normalizedCanonical || canonicalUrl;
+    if (targetCanonical) {
       let canonicalEl = document.querySelector('link[rel="canonical"]');
       if (!canonicalEl) {
         canonicalEl = document.createElement('link');
         canonicalEl.setAttribute('rel', 'canonical');
         document.head.appendChild(canonicalEl);
       }
-      canonicalEl.setAttribute('href', canonicalUrl);
+      canonicalEl.setAttribute('href', targetCanonical);
     }
 
-    // 6. Structured Data (JSON-LD)
+    // 7. Structured Data (JSON-LD)
     const existingScript = document.getElementById('page-json-ld');
     if (structuredData) {
       const scriptEl = existingScript || document.createElement('script');
@@ -74,7 +89,7 @@ export const SEO = ({
         script.remove();
       }
     };
-  }, [title, description, canonicalUrl, ogType, ogImage, structuredData]);
+  }, [title, description, canonicalUrl, ogType, ogImage, ogImageAlt, structuredData, robots]);
 
   return null;
 };

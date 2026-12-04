@@ -1,1 +1,26 @@
-/*    /index.html   200
+# ==============================================================================
+# S.P.T. Electrical Services - Netlify Redirects & Canonical Routing
+# ==============================================================================
+
+# 1. Domain Canonicalization: Redirect WWW and insecure HTTP to canonical https://sptelectricalscliniclab.com
+https://www.sptelectricalscliniclab.com/*    https://sptelectricalscliniclab.com/:splat    301!
+http://www.sptelectricalscliniclab.com/*     https://sptelectricalscliniclab.com/:splat    301!
+http://sptelectricalscliniclab.com/*          https://sptelectricalscliniclab.com/:splat    301!
+
+# 2. Prevent duplicate homepage indexing
+/index.html                                  /                                             301!
+
+# 3. Canonical Trailing Slash Normalization: redirect trailing slashes to clean canonical URLs
+/services/                                   /services                                     301!
+/about/                                      /about                                        301!
+/projects/                                   /projects                                     301!
+/contact/                                    /contact                                      301!
+
+# 4. Clean URL rewrites (serves pre-rendered HTML files with HTTP 200 OK)
+/services                                    /services.html                                200
+/about                                       /about.html                                   200
+/projects                                    /projects.html                                200
+/contact                                     /contact.html                                 200
+
+# 5. SPA Fallback for client-side routing and deep linking
+/*                                           /index.html                                   200

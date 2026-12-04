@@ -1,5 +1,4 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Home } from './pages/Home/Home';
 import { ServicesPage } from './pages/Services/ServicesPage';
 import { AboutPage } from './pages/About/AboutPage';
@@ -17,6 +16,8 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        {/* SPA Fallback to Home for unknown client paths */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ScrollToTop />
     </>
