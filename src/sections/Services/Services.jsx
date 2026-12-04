@@ -116,7 +116,6 @@ export const Services = ({ onOpenContactModal }) => {
         {/* Modern Section Header */}
         <div className="services-header">
           <div className="services-eyebrow-tag">
-            <span className="eyebrow-pulse"></span>
             <IconZap size={14} className="eyebrow-icon" />
             <span>CORE CAPABILITIES</span>
           </div>

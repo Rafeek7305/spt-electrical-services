@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { subscribeToAuthState } from '../../services/authService';
 import logoImg from '../../assets/logo/logo.png';
 import { 
   IconMenu, 
@@ -7,13 +8,15 @@ import {
   IconWhatsApp, 
   IconZap, 
   IconChevronRight, 
-  IconShieldCheck 
+  IconShieldCheck,
+  IconUser
 } from '../common/Icons';
 import './Header.css';
 
 export const Header = ({ onOpenContactModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -35,7 +38,13 @@ export const Header = ({ onOpenContactModal }) => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const unsubscribeAuth = subscribeToAuthState((user) => {
+      setIsAdminLoggedIn(Boolean(user));
+    });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      unsubscribeAuth();
+    };
   }, []);
 
   // Prevent background scroll when mobile menu is open
@@ -181,6 +190,15 @@ export const Header = ({ onOpenContactModal }) => {
               <IconZap size={16} />
               <span>Get a Service</span>
             </button>
+            <button
+              className="header-admin-btn"
+              onClick={() => navigate(isAdminLoggedIn ? '/admin' : '/admin/login')}
+              type="button"
+              aria-label="Admin Panel"
+              title="Admin Panel"
+            >
+              <IconUser size={18} />
+            </button>
           </div>
 
           {/* Mobile Hamburger Toggle Button */}
@@ -272,6 +290,18 @@ export const Header = ({ onOpenContactModal }) => {
             <IconWhatsApp size={18} />
             <span>WhatsApp Quick Chat</span>
           </a>
+
+          <button
+            className="mobile-drawer-admin"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              navigate(isAdminLoggedIn ? '/admin' : '/admin/login');
+            }}
+            type="button"
+          >
+            <IconUser size={16} />
+            <span>Admin Login</span>
+          </button>
         </div>
       </div>
     </>
