@@ -51,60 +51,7 @@
   status = 301
   force = true
 
-# 2. Prevent duplicate homepage indexing
-[[redirects]]
-  from = "/index.html"
-  to = "/"
-  status = 301
-  force = true
-
-# 3. Trailing slash normalization: Redirect trailing slashes to clean canonical URLs
-[[redirects]]
-  from = "/services/"
-  to = "/services"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/about/"
-  to = "/about"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/projects/"
-  to = "/projects"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/contact/"
-  to = "/contact"
-  status = 301
-  force = true
-
-# 4. Clean URL rewrites (serves pre-rendered HTML files with HTTP 200 OK)
-[[redirects]]
-  from = "/services"
-  to = "/services.html"
-  status = 200
-
-[[redirects]]
-  from = "/about"
-  to = "/about.html"
-  status = 200
-
-[[redirects]]
-  from = "/projects"
-  to = "/projects.html"
-  status = 200
-
-[[redirects]]
-  from = "/contact"
-  to = "/contact.html"
-  status = 200
-
-# 5. SPA Fallback
+# 2. SPA Fallback for all client-side routes (/services, /projects, /admin, etc.)
 [[redirects]]
   from = "/*"
   to = "/index.html"
