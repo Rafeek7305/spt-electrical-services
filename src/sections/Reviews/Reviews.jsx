@@ -141,7 +141,6 @@ export const Reviews = ({ onOpenContactModal }) => {
         <div className="reviews-header">
           <div className="reviews-header-top-row">
             <div className="reviews-eyebrow-tag">
-              <span className="reviews-pulse-dot"></span>
               <IconZap size={14} className="reviews-zap-icon" />
               <span>VERIFIED TESTIMONIALS</span>
             </div>

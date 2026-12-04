@@ -1,115 +1,49 @@
-import React, { useState, useRef, useEffect } from 'react';
-import imgCommercial from '../../assets/images/gallery/project_commercial.png';
-import imgIndustrial from '../../assets/images/gallery/project_industrial.png';
-import imgResidential from '../../assets/images/gallery/project_residential.png';
-import imgHero from '../../assets/images/hero/hero_electrical.png';
-import imgLighting from '../../assets/images/services/lighting.png';
-import imgWiring from '../../assets/images/services/wiring.png';
-import { 
-  IconZap, 
-  IconArrowUpRight, 
-  IconX, 
-  IconShieldCheck, 
-  IconArrowRight, 
-  IconCheckCircle,
+import { useState, useRef, useEffect } from 'react';
+import { getProjects } from '../../services/projectService';
+import {
+  IconZap,
+  IconArrowUpRight,
+  IconX,
+  IconShieldCheck,
+  IconArrowRight,
   IconChevronLeft,
   IconChevronRight
 } from '../../components/common/Icons';
 import './WorkShowcase.css';
 
 export const WorkShowcase = ({ onOpenContactModal }) => {
-  const [activeFilter, setActiveFilter] = useState('all');
+  const [projects, setProjects] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const sliderRef = useRef(null);
 
-  const projects = [
-    {
-      id: 1,
-      num: '01',
-      title: 'Commercial Office Lighting & Power Grid',
-      category: 'commercial',
-      categoryLabel: 'Commercial',
-      desc: 'High-efficiency architectural LED grid with dedicated 3-phase commercial distribution panels.',
-      location: 'Business Plaza • Chennai',
-      tags: ['3-Phase Distribution', 'Architectural LED', 'Smart Controls'],
-      img: imgCommercial,
-      featured: true
-    },
-    {
-      id: 2,
-      num: '02',
-      title: 'Industrial Distribution Panel Upgrade',
-      category: 'industrial',
-      categoryLabel: 'Industrial',
-      desc: 'Heavy-gauge breaker box overhaul with color-coded wiring harness and automated ELCB leakage safety.',
-      location: 'Manufacturing Hub • Ambattur',
-      tags: ['ELCB Protection', 'Color Coded', 'Load Balance'],
-      img: imgIndustrial,
-      featured: false
-    },
-    {
-      id: 3,
-      num: '03',
-      title: 'Luxury Residence Smart Switch & Ambient Lights',
-      category: 'residential',
-      categoryLabel: 'Residential',
-      desc: 'Custom recessed ceiling cove illumination, automated smart switches, and surge-protected circuits.',
-      location: 'Private Villa • ECR',
-      tags: ['Ambient Lighting', 'Smart Dimmers', 'Surge Mitigation'],
-      img: imgResidential,
-      featured: false
-    },
-    {
-      id: 4,
-      num: '04',
-      title: 'Main Breaker Panel Safety Audit & Service',
-      category: 'industrial',
-      categoryLabel: 'Industrial',
-      desc: 'Precision load balancing, thermal diagnostic inspection, and high-amperage circuit breaker renewal.',
-      location: 'Industrial Estate • Guindy',
-      tags: ['Thermal Audit', 'MCB Upgrade', 'Zero Downtime'],
-      img: imgHero,
-      featured: false
-    },
-    {
-      id: 5,
-      num: '05',
-      title: 'Architectural Overhead Retail Lighting',
-      category: 'commercial',
-      categoryLabel: 'Commercial',
-      desc: 'Precision spotlighting, track lighting arrays, and energy-optimized LED solutions for flagship showroom.',
-      location: 'Retail Center • Anna Nagar',
-      tags: ['Track Lighting', 'Energy Saver', 'High Lumen'],
-      img: imgLighting,
-      featured: false
-    },
-    {
-      id: 6,
-      num: '06',
-      title: 'Complete Villa Concealed Copper Rewiring',
-      category: 'residential',
-      categoryLabel: 'Residential',
-      desc: 'Full property rewiring with fire-resistant copper lines, concealed conduit routing, and earthing rods.',
-      location: 'Residential Residency • OMR',
-      tags: ['FR Copper Wire', 'Concealed Conduit', 'Earth Grounding'],
-      img: imgWiring,
-      featured: false
-    }
-  ];
-
-  const categories = [
-    { id: 'all', label: 'All Projects', count: projects.length },
-    { id: 'commercial', label: 'Commercial', count: projects.filter(p => p.category === 'commercial').length },
-    { id: 'industrial', label: 'Industrial Panel', count: projects.filter(p => p.category === 'industrial').length },
-    { id: 'residential', label: 'Residential', count: projects.filter(p => p.category === 'residential').length }
-  ];
-
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === activeFilter);
+  useEffect(() => {
+    let active = true;
+    const loadProjects = async () => {
+      setIsLoading(true);
+      try {
+        const list = await getProjects();
+        if (active) {
+          setProjects(list);
+        }
+      } catch {
+        if (active) {
+          setProjects([]);
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    };
+    loadProjects();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const checkScrollPosition = () => {
     if (sliderRef.current) {
@@ -123,14 +57,7 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
     checkScrollPosition();
     window.addEventListener('resize', checkScrollPosition);
     return () => window.removeEventListener('resize', checkScrollPosition);
-  }, [filteredProjects]);
-
-  const handleFilterChange = (catId) => {
-    setActiveFilter(catId);
-    if (sliderRef.current) {
-      sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-    }
-  };
+  }, [projects]);
 
   const scrollPrev = () => {
     if (sliderRef.current) {
@@ -154,7 +81,6 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
         {/* Section Header */}
         <div className="work-header">
           <div className="work-eyebrow-tag">
-            <span className="work-pulse-dot"></span>
             <IconZap size={14} className="work-zap-icon" />
             <span>PROJECT PORTFOLIO</span>
           </div>
@@ -164,124 +90,108 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
           </h2>
 
           <p className="work-main-subtitle">
-            Explore our recent electrical installations, commercial lighting architectures, and heavy industrial panel upgrades. Scroll through our featured case studies below.
+            Explore our recent electrical installations, commercial lighting architectures, and panel upgrades completed for our clients.
           </p>
 
-          {/* Control Bar: Filter Pills + Scroller Navigation Arrows */}
-          <div className="work-controls-bar">
-            <div className="work-filter-pills" role="tablist">
-              {categories.map((cat) => (
-                <button 
-                  key={cat.id}
-                  role="tab"
-                  aria-selected={activeFilter === cat.id}
-                  className={`work-filter-btn ${activeFilter === cat.id ? 'filter-active' : ''}`}
-                  onClick={() => handleFilterChange(cat.id)}
+          {projects.length > 0 && (
+            <div className="work-controls-bar">
+              <div className="work-slider-nav-btns">
+                <button
+                  className={`slider-arrow-btn prev-arrow ${!canScrollLeft ? 'arrow-disabled' : ''}`}
+                  onClick={scrollPrev}
+                  aria-label="Scroll projects left"
                   type="button"
+                  disabled={!canScrollLeft}
                 >
-                  <span>{cat.label}</span>
-                  <span className="filter-count-badge">{cat.count}</span>
+                  <IconChevronLeft size={20} />
                 </button>
-              ))}
+                <button
+                  className={`slider-arrow-btn next-arrow ${!canScrollRight ? 'arrow-disabled' : ''}`}
+                  onClick={scrollNext}
+                  aria-label="Scroll projects right"
+                  type="button"
+                  disabled={!canScrollRight}
+                >
+                  <IconChevronRight size={20} />
+                </button>
+              </div>
             </div>
-
-            {/* Scroller Arrows */}
-            <div className="work-slider-nav-btns">
-              <button 
-                className={`slider-arrow-btn prev-arrow ${!canScrollLeft ? 'arrow-disabled' : ''}`}
-                onClick={scrollPrev}
-                aria-label="Scroll projects left"
-                type="button"
-                disabled={!canScrollLeft}
-              >
-                <IconChevronLeft size={20} />
-              </button>
-              <button 
-                className={`slider-arrow-btn next-arrow ${!canScrollRight ? 'arrow-disabled' : ''}`}
-                onClick={scrollNext}
-                aria-label="Scroll projects right"
-                type="button"
-                disabled={!canScrollRight}
-              >
-                <IconChevronRight size={20} />
-              </button>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Horizontal Project Carousel Scroller Track */}
-        <div 
-          className="work-scroller-track" 
-          ref={sliderRef}
-          onScroll={checkScrollPosition}
-        >
-          {filteredProjects.map((item) => (
-            <div 
-              key={item.id} 
-              className="work-scroller-card"
-              onClick={() => setSelectedProject(item)}
+        {isLoading ? (
+          <div className="work-empty-state">
+            <p className="work-empty-text">Loading projects...</p>
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="work-empty-state">
+            <IconZap size={22} className="work-empty-icon" />
+            <p className="work-empty-text">No projects published yet.</p>
+          </div>
+        ) : (
+          <>
+            <div
+              className="work-scroller-track"
+              ref={sliderRef}
+              onScroll={checkScrollPosition}
             >
-              <div className="project-card-inner">
-                {/* Image Frame */}
-                <div className="project-img-wrapper">
-                  <img 
-                    src={item.img} 
-                    alt={`${item.title} - ${item.location}`} 
-                    className="project-cover-image"
-                    loading="lazy"
-                    width="600"
-                    height="450"
-                  />
-                  <div className="project-gradient-scrim"></div>
+              {projects.map((item, idx) => (
+                <div
+                  key={item.id || idx}
+                  className="work-scroller-card"
+                  onClick={() => setSelectedProject(item)}
+                >
+                  <div className="project-card-inner">
+                    <div className="project-img-wrapper">
+                      <img
+                        src={item.image}
+                        alt={`${item.title} - S.P.T. Electrical Services`}
+                        className="project-cover-image"
+                        loading="lazy"
+                        width="600"
+                        height="450"
+                      />
+                      <div className="project-gradient-scrim"></div>
 
-                  {/* Top Badges */}
-                  <div className="project-top-badges">
-                    <span className="project-category-chip">
-                      {item.categoryLabel}
-                    </span>
-                    <span className="project-view-icon-circle">
-                      <IconArrowUpRight size={18} />
-                    </span>
-                  </div>
+                      <div className="project-top-badges">
+                        <span></span>
+                        <span className="project-view-icon-circle">
+                          <IconArrowUpRight size={18} />
+                        </span>
+                      </div>
 
-                  {/* Watermark Slide Number */}
-                  <div className="project-num-watermark">
-                    <span>{item.num}</span>
-                  </div>
+                      <div className="project-num-watermark">
+                        <span>{String(idx + 1).padStart(2, '0')}</span>
+                      </div>
 
-                  {/* Bottom Meta Overlay */}
-                  <div className="project-content-overlay">
-                    <span className="project-location-meta">{item.location}</span>
-                    <h3 className="project-title">{item.title}</h3>
-                    <p className="project-desc">{item.desc}</p>
+                      <div className="project-content-overlay">
+                        <h3 className="project-title">{item.title}</h3>
+                        <p className="project-desc">{item.desc}</p>
 
-                    <div className="project-tags-row">
-                      {item.tags.map((tag, tIdx) => (
-                        <span key={tIdx} className="project-tag-pill">{tag}</span>
-                      ))}
-                    </div>
-
-                    <div className="project-action-link">
-                      <span>Explore Case Details</span>
-                      <IconArrowRight size={16} />
+                        <div className="project-action-link">
+                          <span>Explore Case Details</span>
+                          <IconArrowRight size={16} />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* Scroller Bottom Swipe Hint & Indicator Bar */}
-        <div className="work-scroll-indicator-row">
-          <span className="scroll-swipe-hint">← Swipe or drag to browse {filteredProjects.length} case studies →</span>
-        </div>
+            <div className="work-scroll-indicator-row">
+              <span className="scroll-swipe-hint">
+                &larr; Swipe or drag to browse {projects.length} {projects.length === 1 ? 'project' : 'projects'} &rarr;
+              </span>
+            </div>
+          </>
+        )}
 
         {/* Modal Lightbox Preview */}
         {selectedProject && (
           <div className="lightbox-backdrop" onClick={() => setSelectedProject(null)}>
             <div className="lightbox-modal-card" onClick={(e) => e.stopPropagation()}>
-              <button 
+              <button
                 className="lightbox-close-circle"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project preview"
@@ -291,10 +201,10 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
               </button>
 
               <div className="lightbox-image-side">
-                <img 
-                  src={selectedProject.img} 
-                  alt={`${selectedProject.title} - ${selectedProject.location}`} 
-                  className="lightbox-hero-img" 
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="lightbox-hero-img"
                   width="600"
                   height="450"
                   loading="lazy"
@@ -308,27 +218,14 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
               <div className="lightbox-details-side">
                 <div className="lightbox-category-tag">
                   <IconZap size={14} />
-                  <span>{selectedProject.categoryLabel} Project</span>
+                  <span>S.P.T. Electrical Project</span>
                 </div>
 
                 <h3 className="lightbox-heading">{selectedProject.title}</h3>
-                <span className="lightbox-location-text">{selectedProject.location}</span>
                 <p className="lightbox-long-desc">{selectedProject.desc}</p>
 
-                <div className="lightbox-specs-box">
-                  <strong className="specs-box-title">Key Engineering Highlights:</strong>
-                  <div className="specs-pill-wrap">
-                    {selectedProject.tags.map((tag, idx) => (
-                      <div key={idx} className="spec-check-item">
-                        <IconCheckCircle size={15} className="spec-check-gold" />
-                        <span>{tag}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
                 <div className="lightbox-actions-group">
-                  <button 
+                  <button
                     className="lightbox-cta-btn"
                     onClick={() => {
                       const projTitle = selectedProject.title;
@@ -341,7 +238,7 @@ export const WorkShowcase = ({ onOpenContactModal }) => {
                     <IconArrowRight size={18} />
                   </button>
 
-                  <button 
+                  <button
                     className="lightbox-cancel-btn"
                     onClick={() => setSelectedProject(null)}
                     type="button"

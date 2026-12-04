@@ -25,10 +25,27 @@
   color: #0F172A;
 }
 
+.pj-grid-section .sp-section-title {
+  color: #0F172A;
+}
+
+.pj-grid-section .sp-gold-gradient {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.2));
+}
+
+.pj-grid-section .sp-section-desc {
+  color: #475569;
+  font-weight: 500;
+}
+
 .pj-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+  align-items: start;
 }
 
 .pj-card {
@@ -50,8 +67,26 @@
 
 .pj-card-img-wrap {
   position: relative;
-  height: 220px;
+  height: 235px;
   overflow: hidden;
+  background-color: #F1F5F9;
+}
+
+.pj-card-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.pj-card-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 22, 0.14) 0%, transparent 45%, rgba(7, 11, 22, 0.25) 100%);
+  pointer-events: none;
 }
 
 .pj-card-img {
@@ -67,25 +102,31 @@
 
 .pj-card-chip {
   position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
-  background: rgba(15, 23, 42, 0.88);
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(15, 23, 42, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.45);
   color: #FBBF24;
-  font-size: 0.775rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.35rem 0.85rem;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.8rem;
   border-radius: 9999px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .pj-card-body {
-  padding: 2rem 1.75rem;
+  padding: 1.5rem 1.6rem 1.6rem;
   display: flex;
   flex-direction: column;
   flex: 1;
+  text-align: center;
 }
 
 .pj-card-loc {
@@ -98,19 +139,25 @@
 }
 
 .pj-card-title {
-  font-size: 1.35rem;
-  font-weight: 900;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: #0F172A;
-  line-height: 1.3;
-  margin-bottom: 0.75rem;
+  line-height: 1.35;
+  margin-bottom: 0.55rem;
 }
 
 .pj-card-desc {
-  font-size: 0.935rem;
-  color: #334155;
+  font-size: 0.94rem;
+  color: #475569;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 1.35rem;
+}
+
+.pj-card-footer {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid #F1F5F9;
 }
 
 .pj-card-specs {
@@ -170,10 +217,197 @@
 
 @media (max-width: 640px) {
   .pj-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
 
   .pj-grid-section {
-    padding: 4rem 0;
+    padding: 3.5rem 0;
+  }
+
+  .pj-card {
+    border-radius: 16px;
+  }
+
+  .pj-card-img-wrap {
+    height: 115px;
+  }
+
+  .pj-card-body {
+    padding: 0.7rem 0.65rem 0.75rem;
+  }
+
+  .pj-card-title {
+    font-size: 0.84rem;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+
+  .pj-card-desc {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    margin-bottom: 0.65rem;
+  }
+
+  .pj-card-footer {
+    padding-top: 0.6rem;
+  }
+
+  .pj-card-btn {
+    font-size: 0.68rem;
+    padding: 0.52rem 0.4rem;
+    border-radius: 9px;
+    gap: 0.2rem;
+    white-space: nowrap;
+  }
+
+  .pj-card-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+}
+
+.pj-state-box {
+  background: #FFFFFF;
+  border: 1.5px dashed #CBD5E1;
+  border-radius: 20px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.pj-state-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.pj-state-error {
+  border-color: #FECACA;
+  background: #FEF2F2;
+}
+
+.pj-state-error .pj-state-text {
+  color: #DC2626;
+}
+
+/* ==========================================================================
+   Image Lightbox Modal (Responsive)
+   ========================================================================== */
+.pj-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(7, 11, 22, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pj-lightbox-content {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.pj-lightbox-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pj-lightbox-close:hover {
+  background: #F59E0B;
+  color: #070B16;
+  border-color: #F59E0B;
+  transform: scale(1.06);
+}
+
+.pj-lightbox-img-wrap {
+  background: #0B1120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.pj-lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+.pj-lightbox-caption {
+  padding: 1.15rem 1.5rem;
+  text-align: center;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+}
+
+.pj-lightbox-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 0.25rem;
+}
+
+.pj-lightbox-desc {
+  font-size: 0.925rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .pj-lightbox-overlay {
+    padding: 0.85rem;
+  }
+
+  .pj-lightbox-content {
+    border-radius: 16px;
+    max-height: 92vh;
+  }
+
+  .pj-lightbox-close {
+    top: 0.65rem;
+    right: 0.65rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .pj-lightbox-img-wrap,
+  .pj-lightbox-img {
+    max-height: 62vh;
+  }
+
+  .pj-lightbox-caption {
+    padding: 0.9rem 1rem;
+  }
+
+  .pj-lightbox-title {
+    font-size: 1.05rem;
   }
 }

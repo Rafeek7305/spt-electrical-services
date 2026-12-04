@@ -1,0 +1,227 @@
+.add-project-card {
+  width: 100%;
+  max-width: 580px;
+  background-color: var(--white);
+  border: 1.5px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.add-project-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.add-project-title {
+  font-size: 1.35rem;
+  color: var(--navy-900);
+  margin-bottom: 0.3rem;
+}
+
+.add-project-subtitle {
+  font-size: 0.9rem;
+  color: var(--slate-600);
+}
+
+.add-project-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--slate-100);
+  color: var(--slate-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.add-project-close:hover {
+  background-color: var(--slate-200);
+  color: var(--navy-900);
+}
+
+.add-project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ap-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ap-form-group label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.ap-form-group input[type='text'],
+.ap-form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--navy-900);
+  background-color: var(--slate-50);
+  transition: all var(--transition-fast);
+}
+
+.ap-form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.ap-form-group input[type='text']:focus,
+.ap-form-group textarea:focus {
+  outline: none;
+  border-color: var(--amber-500);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.ap-upload-area {
+  position: relative;
+}
+
+.ap-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ap-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 2rem 1.25rem;
+  border: 2px dashed var(--slate-200);
+  border-radius: var(--radius-md);
+  background-color: var(--slate-50);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.ap-upload-placeholder:hover {
+  border-color: var(--amber-500);
+  background-color: var(--amber-50);
+}
+
+.ap-upload-btn-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.ap-upload-hint {
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+.ap-preview-wrap {
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--slate-50);
+}
+
+.ap-preview-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.ap-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--white);
+  border-top: 1px solid var(--slate-200);
+}
+
+.ap-preview-name {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--slate-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ap-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ap-change-btn,
+.ap-remove-btn {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ap-change-btn {
+  background-color: var(--slate-100);
+  color: var(--navy-900);
+}
+
+.ap-change-btn:hover {
+  background-color: var(--slate-200);
+}
+
+.ap-remove-btn {
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+.ap-remove-btn:hover {
+  background-color: #FEE2E2;
+}
+
+.ap-form-actions {
+  padding-top: 0.5rem;
+}
+
+.ap-confirm-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-weight: 700;
+}
+
+.ap-confirm-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .add-project-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
+

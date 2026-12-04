@@ -102,7 +102,6 @@ export const AboutPreview = ({ onOpenContactModal }) => {
         <div className="about-content-col">
           {/* Eyebrow Tag */}
           <div className="about-eyebrow-pill">
-            <span className="about-pulse-dot"></span>
             <IconZap size={14} className="about-zap-icon" />
             <span>ABOUT S.P.T. ELECTRICAL SERVICES</span>
           </div>

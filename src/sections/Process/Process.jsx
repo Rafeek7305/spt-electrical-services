@@ -61,7 +61,6 @@ export const Process = ({ onOpenContactModal }) => {
         {/* Section Header */}
         <div className="process-header">
           <div className="process-eyebrow-tag">
-            <span className="process-pulse-dot"></span>
             <IconZap size={14} className="process-zap-icon" />
             <span>STRUCTURED WORKFLOW</span>
           </div>

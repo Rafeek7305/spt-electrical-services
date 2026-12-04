@@ -161,7 +161,6 @@ export const Hero = ({ onOpenContactModal }) => {
         {/* Left Column Editorial Content */}
         <div className="hero-left-col">
           <div className="hero-eyebrow-tag">
-            <span className="eyebrow-dot"></span>
             <span>PROFESSIONAL ELECTRICAL SERVICES</span>
           </div>
 

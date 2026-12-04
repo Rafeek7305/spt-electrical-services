@@ -28,14 +28,13 @@ import {
   IconShieldCheck, 
   IconCheckCircle, 
   IconArrowRight,
-  IconWhatsApp 
+  IconWhatsApp,
+  IconX
 } from '../../components/common/Icons';
 
 import imgBreadcrumb from '../../assets/images/services/services_breadcrumb.png';
-import imgProjRes from '../../assets/images/gallery/project_residential.png';
-import imgProjCom from '../../assets/images/gallery/project_commercial.png';
-import imgProjInd from '../../assets/images/gallery/project_industrial.png';
 
+import { getProjects } from '../../services/projectService';
 import './ProjectsPage.css';
 
 export const ProjectsPage = () => {
@@ -57,32 +56,53 @@ export const ProjectsPage = () => {
     setSelectedService('');
   };
 
-  const projectsList = [
-    {
-      title: 'Residential Modular Rewiring & Panel Upgrade',
-      category: 'Residential',
-      location: 'Apartment Complex',
-      image: imgProjRes,
-      desc: 'Complete electrical wiring overhaul, modular switchboard replacement, and safety MCB panel installation.',
-      features: ['Concealed Conduit Wiring', 'Modular Fitting Upgrade', 'Load Distribution Balancing']
-    },
-    {
-      title: 'Commercial Retail Store Track Lighting',
-      category: 'Commercial',
-      location: 'Retail Showroom',
-      image: imgProjCom,
-      desc: 'Architectural LED track lighting installation with energy-efficient spotlights and main distribution board setup.',
-      features: ['High-CRI LED Spotlights', 'Dedicated Lighting Circuits', 'Emergency Back-up Prep']
-    },
-    {
-      title: 'Small Business Distribution Board Maintenance',
-      category: 'Commercial & Workplace',
-      location: 'Office & Workshop',
-      image: imgProjInd,
-      desc: 'Distribution box inspection, terminal tightening, breaker replacement, and preventive load audit.',
-      features: ['Three-Phase Load Balancing', 'Heavy Appliance Isolation', 'Thermal Terminal Checkup']
-    }
-  ];
+  const [projectsList, setProjectsList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [previewProject, setPreviewProject] = useState(null);
+
+  useEffect(() => {
+    if (!previewProject) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setPreviewProject(null);
+      }
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [previewProject]);
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchProjects = async () => {
+      setIsLoading(true);
+      setLoadError('');
+      try {
+        const firebaseProjects = await getProjects();
+        if (active) {
+          setProjectsList(firebaseProjects);
+        }
+      } catch (err) {
+        if (active) {
+          setLoadError(err.message || 'Unable to load projects right now.');
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchProjects();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="projects-page-root">
@@ -162,47 +182,57 @@ export const ProjectsPage = () => {
               </p>
             </div>
 
-            <div className="pj-cards-grid">
-              {projectsList.map((project, idx) => (
-                <div key={idx} className="pj-card">
-                  <div className="pj-card-img-wrap">
-                    <img 
-                      src={project.image} 
-                      alt={`${project.title} - ${project.category} electrical project in Tirunelveli`} 
-                      className="pj-card-img" 
-                      width="600"
-                      height="380"
-                      loading="lazy"
-                    />
-                    <span className="pj-card-chip">{project.category}</span>
-                  </div>
-
-                  <div className="pj-card-body">
-                    <div className="pj-card-loc">{project.location}</div>
-                    <h3 className="pj-card-title">{project.title}</h3>
-                    <p className="pj-card-desc">{project.desc}</p>
-
-                    <div className="pj-card-specs">
-                      {project.features.map((feat, i) => (
-                        <div key={i} className="pj-spec-row">
-                          <IconCheckCircle size={14} className="pj-check-gold" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <button 
-                      className="pj-card-btn"
-                      onClick={() => handleOpenContactModal(`Inquiry about ${project.title}`)}
+            {isLoading ? (
+              <div className="pj-state-box">
+                <p className="pj-state-text">Loading projects...</p>
+              </div>
+            ) : loadError ? (
+              <div className="pj-state-box pj-state-error">
+                <p className="pj-state-text">{loadError}</p>
+              </div>
+            ) : projectsList.length === 0 ? (
+              <div className="pj-state-box">
+                <p className="pj-state-text">No projects have been published yet.</p>
+              </div>
+            ) : (
+              <div className="pj-cards-grid">
+                {projectsList.map((project, idx) => (
+                  <div key={project.id || idx} className="pj-card">
+                    <button
                       type="button"
+                      className="pj-card-img-wrap pj-card-img-btn"
+                      onClick={() => setPreviewProject(project)}
+                      aria-label={`View full image for ${project.title}`}
                     >
-                      <span>Inquire Similar Project</span>
-                      <IconArrowRight size={15} />
+                      <img 
+                        src={project.image} 
+                        alt={`${project.title} - S.P.T. Electrical Services`}
+                        className="pj-card-img" 
+                        width="600"
+                        height="380"
+                        loading="lazy"
+                      />
                     </button>
+
+                    <div className="pj-card-body">
+                      <h3 className="pj-card-title">{project.title}</h3>
+                      <p className="pj-card-desc">{project.desc}</p>
+
+                      <div className="pj-card-footer">
+                        <button 
+                          className="pj-card-btn"
+                          onClick={() => handleOpenContactModal(`Inquiry about ${project.title}`)}
+                          type="button"
+                        >
+                          <span>Inquire Similar Project</span>
+                          <IconArrowRight size={15} />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -258,6 +288,45 @@ export const ProjectsPage = () => {
         onClose={handleCloseContactModal} 
         defaultService={selectedService}
       />
+
+      {previewProject && (
+        <div
+          className="pj-lightbox-overlay"
+          onClick={() => setPreviewProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewProject.title}
+        >
+          <div
+            className="pj-lightbox-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="pj-lightbox-close"
+              onClick={() => setPreviewProject(null)}
+              aria-label="Close image preview"
+            >
+              <IconX size={20} />
+            </button>
+
+            <div className="pj-lightbox-img-wrap">
+              <img
+                src={previewProject.image}
+                alt={previewProject.title}
+                className="pj-lightbox-img"
+              />
+            </div>
+
+            <div className="pj-lightbox-caption">
+              <h3 className="pj-lightbox-title">{previewProject.title}</h3>
+              {previewProject.desc && (
+                <p className="pj-lightbox-desc">{previewProject.desc}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

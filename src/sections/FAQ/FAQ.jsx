@@ -60,7 +60,6 @@ export const FAQ = ({ onOpenContactModal }) => {
         {/* Section Header */}
         <div className="faq-header">
           <div className="faq-eyebrow-tag">
-            <span className="faq-pulse-dot"></span>
             <IconZap size={14} className="faq-zap-icon" />
             <span>COMMON QUESTIONS</span>
           </div>
