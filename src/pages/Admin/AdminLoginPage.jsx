@@ -2,7 +2,11 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { SEO } from '../../components/common/SEO';
 import { AdminLoginForm } from '../../components/admin/AdminLoginForm';
-import { loginAdmin, subscribeToAuthState } from '../../services/authService';
+import {
+  loginAdmin,
+  createAdminAccount,
+  subscribeToAuthState
+} from '../../services/authService';
 
 export const AdminLoginPage = () => {
   const navigate = useNavigate();
@@ -34,6 +38,16 @@ export const AdminLoginPage = () => {
     navigate('/admin', { replace: true });
   };
 
+  const handleCreateAccount = async ({ phone, username, password }, setError) => {
+    const result = await createAdminAccount({ phone, username, password });
+    if (!result.success) {
+      setError(result.error || 'Failed to create account.');
+      return false;
+    }
+    navigate('/admin', { replace: true });
+    return true;
+  };
+
   return (
     <>
       <SEO
@@ -41,7 +55,10 @@ export const AdminLoginPage = () => {
         description="Admin login portal for S.P.T. Electrical Services."
         robots="noindex, nofollow"
       />
-      <AdminLoginForm onLoginSuccess={handleLoginAttempt} />
+      <AdminLoginForm
+        onLoginSuccess={handleLoginAttempt}
+        onCreateAccount={handleCreateAccount}
+      />
     </>
   );
 };
